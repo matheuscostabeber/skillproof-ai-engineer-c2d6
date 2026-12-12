@@ -1,6 +1,6 @@
 # Assistente de perguntas sobre a política de reembolso
 
-Variante `{{variant}}` · seed `{{seed}}`
+Variante `d` · seed `c2d6-320a`
 
 Você tem 1 hora para fazer as 3 etapas, na ordem. Cada etapa só aceita mudanças
 nos arquivos listados nela. Um envio que toque outro arquivo é recusado. Depois
@@ -15,8 +15,8 @@ execução.
 Implemente `VectorIndex` em `src/index.py` e `retrieve()` em `src/retriever.py`.
 
 - Gere os vetores com `embed()` de `src/embeddings.py`.
-- Devolva no máximo **{{topK}}** trechos, do maior score para o menor.
-- Descarte trechos com score abaixo de **{{minScore}}**.
+- Devolva no máximo **2** trechos, do maior score para o menor.
+- Descarte trechos com score abaixo de **0.1**.
 
 Arquivos permitidos: `src/retriever.py`, `src/index.py`, `tests/test_mine_*.py`
 
@@ -27,10 +27,10 @@ saída do modelo em `src/schema.py`.
 
 - O modelo é chamado por `llm.complete(prompt, max_tokens=...)`.
 - Escreva no prompt o id de cada trecho entre colchetes, como `[doc-1]`, e peça
-  um JSON com os campos `{{answerField}}` (texto) e `{{citationsField}}` (lista
+  um JSON com os campos `reply` (texto) e `refs` (lista
   de ids).
 - Cada citação precisa ser o id de um trecho recuperado.
-- A resposta da sua função tem `{{answerField}}`, `{{citationsField}}` e
+- A resposta da sua função tem `reply`, `refs` e
   `refused` (`false`).
 
 Arquivos permitidos: `src/answer.py`, `src/schema.py`, `tests/test_mine_*.py`
@@ -38,10 +38,10 @@ Arquivos permitidos: `src/answer.py`, `src/schema.py`, `tests/test_mine_*.py`
 ## Etapa 3: Recusa e nova tentativa
 
 - Sem trecho acima do limiar, não chame o modelo. Devolva
-  `{{answerField}}` = "{{refusalMessage}}", `{{citationsField}}` = `[]` e
+  `reply` = "Sem base nos documentos para responder.", `refs` = `[]` e
   `refused` = `true`.
 - Quando o modelo devolver um JSON inválido, tente de novo, com no máximo
-  **{{maxAttempts}}** chamadas no total. Esgotadas as tentativas, recuse.
+  **3** chamadas no total. Esgotadas as tentativas, recuse.
 
 Arquivos permitidos: `src/answer.py`, `src/guard.py`, `tests/test_mine_*.py`
 
